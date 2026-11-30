@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChildNutri AI – Early Detection and Screening of Child Malnutrition</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">🩺</div>
+            <div class="logo-text">
+                <h2>ChildNutri AI</h2>
+                <p>Malnutrition Screening</p>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-section-label">Main Menu</div>
+            <a href="index.html" class="active">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+            <a href="pages/children.html">
+                <span class="nav-icon">👶</span> Children Directory
+            </a>
+            <a href="pages/add-child.html">
+                <span class="nav-icon">➕</span> Register Child
+            </a>
+            <a href="pages/assessment.html">
+                <span class="nav-icon">🩺</span> Nutrition Assessment
+            </a>
+
+            <div class="nav-section-label">AI & Decision Support</div>
+            <a href="pages/prediction.html">
+                <span class="nav-icon">🤖</span> AI Screening
+            </a>
+            <a href="pages/vision.html">
+                <span class="nav-icon">📷</span> Computer Vision
+            </a>
+            <a href="pages/reports.html">
+                <span class="nav-icon">📊</span> Reports & History
+            </a>
+            <a href="pages/about.html">
+                <span class="nav-icon">ℹ️</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="badge-prototype">
+                <span>⚡</span> AI Screening Prototype
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1>Child Malnutrition Screening Dashboard</h1>
+                <p>AI-assisted early detection and pediatric growth monitoring system</p>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>System Connected (PostgreSQL)</span>
+                </div>
+                <div class="admin-profile">
+                    <div class="admin-avatar">👩‍⚕️</div>
+                    <div class="admin-info">
+                        <div class="name">Health Officer / Panel</div>
+                        <div class="role">Clinical Screener</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Action Bar -->
+        <div style="display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap;">
+            <a href="pages/add-child.html" class="btn btn-primary">
+                <span>➕</span> Register New Child
+            </a>
+            <a href="pages/assessment.html" class="btn btn-secondary">
+                <span>🩺</span> New Assessment
+            </a>
+            <a href="pages/prediction.html" class="btn btn-secondary">
+                <span>🤖</span> Run AI Screening
+            </a>
+            <a href="pages/reports.html" class="btn btn-secondary">
+                <span>🖨</span> Generate Reports
+            </a>
+        </div>
+
+        <!-- KPI Statistics Cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card card-blue">
+                <div class="stat-card-header">
+                    <h3>Total Children</h3>
+                    <div class="stat-icon">👶</div>
+                </div>
+                <h2 id="totalChildren">-</h2>
+                <p>Registered pediatric profiles</p>
+            </div>
+
+            <div class="stat-card card-blue">
+                <div class="stat-card-header">
+                    <h3>Total Assessments</h3>
+                    <div class="stat-icon">📋</div>
+                </div>
+                <h2 id="totalAssessments">-</h2>
+                <p>Longitudinal growth evaluations</p>
+            </div>
+
+            <div class="stat-card card-green">
+                <div class="stat-card-header">
+                    <h3>Normal</h3>
+                    <div class="stat-icon">✓</div>
+                </div>
+                <h2 id="normalCount">-</h2>
+                <p>Healthy nutritional growth</p>
+            </div>
+
+            <div class="stat-card card-amber">
+                <div class="stat-card-header">
+                    <h3>At Risk</h3>
+                    <div class="stat-icon">⚠</div>
+                </div>
+                <h2 id="riskCount">-</h2>
+                <p>Requires dietary monitoring</p>
+            </div>
+
+            <div class="stat-card card-orange">
+                <div class="stat-card-header">
+                    <h3>Moderate Risk</h3>
+                    <div class="stat-icon">⚡</div>
+                </div>
+                <h2 id="moderateCount">-</h2>
+                <p>MAM / Nutritional deficit</p>
+            </div>
+
+            <div class="stat-card card-red">
+                <div class="stat-card-header">
+                    <h3>Severe Risk</h3>
+                    <div class="stat-icon">🚨</div>
+                </div>
+                <h2 id="severeCount">-</h2>
+                <p>SAM / Urgent medical review</p>
+            </div>
+
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-grid">
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Nutrition Status Distribution</h3>
+                    <span>Categorized by WHO Criteria</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Age-Group Distribution</h3>
+                    <span>Pediatric cohorts</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="ageChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Recent Assessments Section -->
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Recent Nutritional Assessments</h2>
+                    <p>Latest anthropometric evaluations from community health database</p>
+                </div>
+                <a href="pages/assessment.html" class="btn btn-primary btn-sm">
+                    <span>+</span> Record Assessment
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Child</th>
+                            <th>Age / Sex</th>
+                            <th>Height</th>
+                            <th>Weight</th>
+                            <th>MUAC</th>
+                            <th>BMI</th>
+                            <th>Screening Status</th>
+                            <th>Risk Level</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assessmentTableBody">
+                        <tr>
+                            <td colspan="9" style="text-align: center; padding: 30px; color: #64748b;">
+                                Loading dashboard data from PostgreSQL...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Ethical AI & Medical Disclaimer Footer -->
+        <div class="disclaimer-box" style="margin-top: 10px;">
+            <span>ℹ️</span>
+            <div>
+                <strong>Clinical Decision Support Disclaimer:</strong>
+                ChildNutri AI is an academic prototype intended for early screening and triage decision support. It does not replace professional clinical diagnosis or physician evaluation.
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

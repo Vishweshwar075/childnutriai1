@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Children Directory – ChildNutri AI</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🩺</div>
+            <div class="logo-text">
+                <h2>ChildNutri AI</h2>
+                <p>Malnutrition Screening</p>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-section-label">Main Menu</div>
+            <a href="../index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+            <a href="children.html" class="active">
+                <span class="nav-icon">👶</span> Children Directory
+            </a>
+            <a href="add-child.html">
+                <span class="nav-icon">➕</span> Register Child
+            </a>
+            <a href="assessment.html">
+                <span class="nav-icon">🩺</span> Nutrition Assessment
+            </a>
+
+            <div class="nav-section-label">AI & Decision Support</div>
+            <a href="prediction.html">
+                <span class="nav-icon">🤖</span> AI Screening
+            </a>
+            <a href="vision.html">
+                <span class="nav-icon">📷</span> Computer Vision
+            </a>
+            <a href="reports.html">
+                <span class="nav-icon">📊</span> Reports & History
+            </a>
+            <a href="about.html">
+                <span class="nav-icon">ℹ️</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="badge-prototype">
+                <span>⚡</span> AI Screening Prototype
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1>Registered Children Directory</h1>
+                <p>Manage pediatric profiles, contact records, and baseline anthropometrics</p>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="add-child.html" class="btn btn-primary">
+                    <span>➕</span> Register New Child
+                </a>
+            </div>
+        </header>
+
+        <!-- Directory Section -->
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Children Database (<span id="childrenCount">0</span> records)</h2>
+                    <p>Live synchronized records from PostgreSQL database</p>
+                </div>
+            </div>
+
+            <!-- Search and Filter Bar -->
+            <div class="filter-bar">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search child by name or ID..." oninput="handleSearch()">
+                </div>
+
+                <select id="genderFilter" class="filter-select" onchange="handleFilter()">
+                    <option value="">All Genders</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+
+                <button class="btn btn-secondary btn-sm" onclick="loadChildren()">
+                    🔄 Refresh
+                </button>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Child Details</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Height</th>
+                            <th>Weight</th>
+                            <th>MUAC</th>
+                            <th>Guardian / Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="childrenTableBody">
+                        <tr>
+                            <td colspan="9" style="text-align: center; padding: 30px; color: #64748b;">
+                                Loading children records from PostgreSQL...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/children.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Vision Analysis – ChildNutri AI</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🩺</div>
+            <div class="logo-text">
+                <h2>ChildNutri AI</h2>
+                <p>Malnutrition Screening</p>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-section-label">Main Menu</div>
+            <a href="../index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+            <a href="children.html">
+                <span class="nav-icon">👶</span> Children Directory
+            </a>
+            <a href="add-child.html">
+                <span class="nav-icon">➕</span> Register Child
+            </a>
+            <a href="assessment.html">
+                <span class="nav-icon">🩺</span> Nutrition Assessment
+            </a>
+
+            <div class="nav-section-label">AI & Decision Support</div>
+            <a href="prediction.html">
+                <span class="nav-icon">🤖</span> AI Screening
+            </a>
+            <a href="vision.html" class="active">
+                <span class="nav-icon">📷</span> Computer Vision
+            </a>
+            <a href="reports.html">
+                <span class="nav-icon">📊</span> Reports & History
+            </a>
+            <a href="about.html">
+                <span class="nav-icon">ℹ️</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="badge-prototype">
+                <span>⚡</span> AI Screening Prototype
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1>Child Image Analysis – Computer Vision Pipeline</h1>
+                <p>Prototype deep learning pipeline architected for non-invasive malnutrition biomarker screening</p>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="prediction.html" class="btn btn-secondary btn-sm">
+                    🤖 Anthropometric AI Screening →
+                </a>
+            </div>
+        </header>
+
+        <!-- Vision Architecture Header Card -->
+        <div class="content-card" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+                <div>
+                    <span class="badge" style="background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.4); margin-bottom: 8px;">
+                        PROTOTYPE COMPUTER VISION PIPELINE
+                    </span>
+                    <h2 style="font-size: 22px; font-weight: 800; color: #ffffff;">Convolutional Neural Network (CNN) Feature Ingestion</h2>
+                    <p style="font-size: 13.5px; color: #cbd5e1; max-width: 680px; margin-top: 6px;">
+                        The Computer Vision subsystem provides the data ingestion, preprocessing, and tensor extraction backbone. It is architected for seamless integration with transfer learning architectures (MobileNetV2, EfficientNet-B0, ResNet-50) to evaluate visual markers such as buccal fat loss and temporal wasting.
+                    </p>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 11px; text-transform: uppercase; color: #94a3b8; font-weight: 700;">Target Backbone</div>
+                    <div style="font-size: 15px; font-weight: 700; color: #38bdf8;">MobileNetV2 / EfficientNet</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vision Workspace Grid -->
+        <div class="vision-grid">
+
+            <!-- Left: Image Upload & Preview -->
+            <div class="content-card">
+                <div class="section-header">
+                    <div>
+                        <h2>Upload Child Clinical Image</h2>
+                        <p>Upload photograph for landmark extraction</p>
+                    </div>
+                </div>
+
+                <!-- Child Association Dropdown -->
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="visionChildSelect">Associate with Registered Child (Optional)</label>
+                    <select id="visionChildSelect">
+                        <option value="">-- Standalone analysis --</option>
+                    </select>
+                </div>
+
+                <!-- Drag & Drop Zone -->
+                <div class="vision-upload-zone" id="dropZone" onclick="document.getElementById('imageFileInput').click()">
+                    <div class="upload-icon">📷</div>
+                    <h4 style="font-size: 15px; font-weight: 700; color: #0f172a;">Click to browse or drop child photo</h4>
+                    <p style="font-size: 12px; color: #64748b; margin-top: 4px;">Supports JPG, PNG, WEBP (Max 10MB)</p>
+                    <input type="file" id="imageFileInput" accept="image/*" style="display: none;" onchange="handleFileSelected(event)">
+                </div>
+
+                <!-- Preview Canvas Container -->
+                <div class="vision-preview-container" id="previewContainer" style="display: none;">
+                    <img id="previewImage" class="vision-preview-image" src="" alt="Child Subject">
+                    <!-- Overlay Simulated Landmarks -->
+                    <div class="vision-overlay-box" id="faceOverlay" style="top: 15%; left: 35%; width: 30%; height: 35%;">
+                        <div class="vision-overlay-label">Facial Perimeter ROI</div>
+                    </div>
+                    <div class="vision-overlay-box" id="armOverlay" style="top: 55%; left: 20%; width: 20%; height: 35%;">
+                        <div class="vision-overlay-label">Upper-Arm Landmark</div>
+                    </div>
+                </div>
+
+                <!-- Run Button -->
+                <div style="margin-top: 18px;">
+                    <button type="button" class="btn btn-primary" id="runVisionBtn" onclick="runVisionPipeline()" style="width: 100%;">
+                        <span>⚡</span> Run Computer Vision Pipeline
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Pipeline Details & Inspection -->
+            <div class="content-card">
+                <div class="section-header">
+                    <div>
+                        <h2>Pipeline Architecture & Tensor Inspector</h2>
+                        <p>Execution stages of the vision screening model</p>
+                    </div>
+                </div>
+
+                <div class="pipeline-steps">
+
+                    <div class="pipeline-step">
+                        <div class="step-number">1</div>
+                        <div class="step-details">
+                            <h5>Pre-processing & Tensor Normalization</h5>
+                            <p>Resizes input stream to 224x224x3 tensors; applies standard ImageNet mean-variance standard deviation.</p>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-step">
+                        <div class="step-number">2</div>
+                        <div class="step-details">
+                            <h5>Region-of-Interest (ROI) Localization</h5>
+                            <p>Detects pediatric face bounding perimeter and upper arm mid-point segments to filter background noise.</p>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-step">
+                        <div class="step-number">3</div>
+                        <div class="step-details">
+                            <h5>Deep Feature Extraction (Backbone)</h5>
+                            <p>Passes through depthwise separable convolution layers yielding 1280-dimensional visual feature vectors.</p>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-step">
+                        <div class="step-number">4</div>
+                        <div class="step-details">
+                            <h5>Multi-Modal Decision Fusion</h5>
+                            <p>Merges computer vision feature vectors with quantitative anthropometrics (BMI, MUAC) for holistic triage.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Pipeline Output Display -->
+                <div id="visionOutputCard" style="display: none; margin-top: 20px; padding: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md);">
+                    <!-- Dynamically populated -->
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Academic Disclaimer -->
+        <div class="disclaimer-box" style="margin-top: 24px;">
+            <span>ℹ️</span>
+            <div>
+                <strong>Honest Academic Architecture Statement:</strong>
+                "Image-based assessment pipeline is prepared for integration with a trained computer vision model."
+                In accordance with scientific integrity guidelines, this prototype demonstrates the full image processing and feature extraction lifecycle without presenting synthetic clinical diagnosis.
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/vision.js"></script>
+
+</body>
+</html>

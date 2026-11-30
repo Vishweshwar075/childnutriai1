@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Profile – ChildNutri AI</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Chart.js for growth progression curve -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🩺</div>
+            <div class="logo-text">
+                <h2>ChildNutri AI</h2>
+                <p>Malnutrition Screening</p>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-section-label">Main Menu</div>
+            <a href="../index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+            <a href="children.html" class="active">
+                <span class="nav-icon">👶</span> Children Directory
+            </a>
+            <a href="add-child.html">
+                <span class="nav-icon">➕</span> Register Child
+            </a>
+            <a href="assessment.html">
+                <span class="nav-icon">🩺</span> Nutrition Assessment
+            </a>
+
+            <div class="nav-section-label">AI & Decision Support</div>
+            <a href="prediction.html">
+                <span class="nav-icon">🤖</span> AI Screening
+            </a>
+            <a href="vision.html">
+                <span class="nav-icon">📷</span> Computer Vision
+            </a>
+            <a href="reports.html">
+                <span class="nav-icon">📊</span> Reports & History
+            </a>
+            <a href="about.html">
+                <span class="nav-icon">ℹ️</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="badge-prototype">
+                <span>⚡</span> AI Screening Prototype
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1 id="profilePageTitle">Child Health & Growth Profile</h1>
+                <p>Comprehensive longitudinal assessment history and nutritional status</p>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="children.html" class="btn btn-secondary btn-sm">
+                    ← Back to Children
+                </a>
+                <button class="btn btn-primary btn-sm" onclick="window.print()">
+                    🖨 Print Clinical Profile
+                </button>
+            </div>
+        </header>
+
+        <!-- Profile Overview Card -->
+        <section class="content-card">
+
+            <div style="display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;">
+
+                <div id="profileAvatarContainer" style="width: 100px; height: 100px; border-radius: var(--radius-lg); background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 800; color: #475569; overflow: hidden; box-shadow: var(--shadow-sm); flex-shrink: 0;">
+                    👶
+                </div>
+
+                <div style="flex: 1; min-width: 260px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <h2 style="font-size: 24px; font-weight: 800; color: #0f172a;" id="profileChildName">Loading...</h2>
+                            <p style="font-size: 13px; color: #64748b; margin-top: 2px;">
+                                Child ID: <strong id="profileChildId">-</strong> | Registered: <span id="profileRegDate">-</span>
+                            </p>
+                        </div>
+                        <div id="profileStatusBadge">
+                            <span class="badge badge-pending">PENDING</span>
+                        </div>
+                    </div>
+
+                    <!-- Meta Tags -->
+                    <div style="display: flex; gap: 16px; margin-top: 14px; flex-wrap: wrap; font-size: 13px;">
+                        <div><strong>Age:</strong> <span id="profileAge">-</span></div>
+                        <div><strong>Gender:</strong> <span id="profileGender">-</span></div>
+                        <div><strong>Guardian:</strong> <span id="profileGuardian">-</span></div>
+                        <div><strong>Contact:</strong> <span id="profileContact">-</span></div>
+                    </div>
+
+                    <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <a id="profileAssessBtn" href="assessment.html" class="btn btn-primary btn-sm">
+                            🩺 Record New Assessment
+                        </a>
+                        <a id="profileVisionBtn" href="vision.html" class="btn btn-secondary btn-sm">
+                            📷 Image Analysis
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Latest Anthropometrics Cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card card-blue">
+                <div class="stat-card-header">
+                    <h3>Height</h3>
+                    <div class="stat-icon">📏</div>
+                </div>
+                <h2 id="latestHeight">-</h2>
+                <p>Latest recorded height</p>
+            </div>
+
+            <div class="stat-card card-blue">
+                <div class="stat-card-header">
+                    <h3>Weight</h3>
+                    <div class="stat-icon">⚖️</div>
+                </div>
+                <h2 id="latestWeight">-</h2>
+                <p>Latest recorded weight</p>
+            </div>
+
+            <div class="stat-card card-amber">
+                <div class="stat-card-header">
+                    <h3>MUAC</h3>
+                    <div class="stat-icon">📐</div>
+                </div>
+                <h2 id="latestMuac">-</h2>
+                <p>Arm circumference (cm)</p>
+            </div>
+
+            <div class="stat-card card-green">
+                <div class="stat-card-header">
+                    <h3>Current BMI</h3>
+                    <div class="stat-icon">📊</div>
+                </div>
+                <h2 id="latestBmi">-</h2>
+                <p id="latestRiskLevel">Calculated pediatric BMI</p>
+            </div>
+
+        </section>
+
+        <!-- Longitudinal Growth Trajectory Chart -->
+        <section class="content-card">
+            <div class="section-header">
+                <div>
+                    <h2>Longitudinal BMI Growth Trajectory</h2>
+                    <p>Tracking historical pediatric growth curve across evaluations</p>
+                </div>
+            </div>
+            <div class="chart-container" style="height: 220px;">
+                <canvas id="growthChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Assessment History Table (Module 5 requirement) -->
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Assessment History</h2>
+                    <p>Chronological record of all evaluations for this child</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Height</th>
+                            <th>Weight</th>
+                            <th>BMI</th>
+                            <th>MUAC</th>
+                            <th>Status</th>
+                            <th>Risk Level</th>
+                            <th>Clinical Guidance / AI Reasoning</th>
+                        </tr>
+                    </thead>
+                    <tbody id="childAssessmentsTableBody">
+                        <tr>
+                            <td colspan="9" style="text-align: center; padding: 25px; color: #64748b;">
+                                Loading assessment history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/child-profile.js"></script>
+
+</body>
+</html>

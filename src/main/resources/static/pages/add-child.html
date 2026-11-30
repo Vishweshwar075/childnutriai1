@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Child – ChildNutri AI</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🩺</div>
+            <div class="logo-text">
+                <h2>ChildNutri AI</h2>
+                <p>Malnutrition Screening</p>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-section-label">Main Menu</div>
+            <a href="../index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+            <a href="children.html">
+                <span class="nav-icon">👶</span> Children Directory
+            </a>
+            <a href="add-child.html" class="active">
+                <span class="nav-icon">➕</span> Register Child
+            </a>
+            <a href="assessment.html">
+                <span class="nav-icon">🩺</span> Nutrition Assessment
+            </a>
+
+            <div class="nav-section-label">AI & Decision Support</div>
+            <a href="prediction.html">
+                <span class="nav-icon">🤖</span> AI Screening
+            </a>
+            <a href="vision.html">
+                <span class="nav-icon">📷</span> Computer Vision
+            </a>
+            <a href="reports.html">
+                <span class="nav-icon">📊</span> Reports & History
+            </a>
+            <a href="about.html">
+                <span class="nav-icon">ℹ️</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="badge-prototype">
+                <span>⚡</span> AI Screening Prototype
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1>Register New Child</h1>
+                <p>Capture demographic, baseline anthropometric, and guardian records</p>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="children.html" class="btn btn-secondary btn-sm">
+                    ← Back to Children
+                </a>
+            </div>
+        </header>
+
+        <!-- Form Card -->
+        <section class="content-card">
+            <div class="section-header">
+                <div>
+                    <h2>Child Demographic & Growth Intake</h2>
+                    <p>Enter pediatric baseline parameters. All data persists to PostgreSQL database.</p>
+                </div>
+            </div>
+
+            <form id="childForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Child Full Name <span class="required">*</span></label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="e.g. Aarav Sharma"
+                            required>
+                        <span class="hint">Official or clinical registration name</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age (in years) <span class="required">*</span></label>
+                        <input
+                            type="number"
+                            id="age"
+                            min="0"
+                            max="18"
+                            placeholder="e.g. 4"
+                            required>
+                        <span class="hint">Age between 0 and 18</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender <span class="required">*</span></label>
+                        <select id="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span class="hint">Biological gender for growth curves</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">Height (cm) <span class="required">*</span></label>
+                        <input
+                            type="number"
+                            step="0.1"
+                            id="height"
+                            min="30"
+                            max="200"
+                            placeholder="e.g. 102.5"
+                            required>
+                        <span class="hint">Recumbent length or standing height in cm</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Weight (kg) <span class="required">*</span></label>
+                        <input
+                            type="number"
+                            step="0.1"
+                            id="weight"
+                            min="1"
+                            max="120"
+                            placeholder="e.g. 15.8"
+                            required>
+                        <span class="hint">Digital scale measurement in kg</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="muac">MUAC (cm) <span class="required">*</span></label>
+                        <input
+                            type="number"
+                            step="0.1"
+                            id="muac"
+                            min="5"
+                            max="35"
+                            placeholder="e.g. 14.2"
+                            required>
+                        <span class="hint">Mid-Upper Arm Circumference tape measurement</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guardianName">Guardian / Parent Name</label>
+                        <input
+                            type="text"
+                            id="guardianName"
+                            placeholder="e.g. Rajesh Sharma">
+                        <span class="hint">Primary contact person</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Phone Number</label>
+                        <input
+                            type="tel"
+                            id="contactNumber"
+                            placeholder="e.g. 9876543210">
+                        <span class="hint">10-digit mobile number</span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="imageUrl">Child Photo URL (or Image Link)</label>
+                        <input
+                            type="text"
+                            id="imageUrl"
+                            placeholder="e.g. https://example.com/photo.jpg or leave blank">
+                        <span class="hint">Optional link or upload in the Computer Vision tab</span>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span>💾</span> Register Child & Save
+                    </button>
+                    <a href="children.html" class="btn btn-secondary">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+            <!-- Success Notification Card (hidden by default) -->
+            <div id="registrationSuccessCard" style="display: none; margin-top: 24px; padding: 22px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: var(--radius-md);">
+                <div style="display: flex; align-items: flex-start; gap: 14px;">
+                    <div style="font-size: 28px;">🎉</div>
+                    <div style="flex: 1;">
+                        <h3 style="color: #065f46; font-size: 17px; font-weight: 700;">Child Successfully Registered in PostgreSQL!</h3>
+                        <p style="color: #047857; font-size: 14px; margin: 4px 0 14px;" id="successDetailsText">
+                            Child record created with ID #<strong id="createdChildId">-</strong>.
+                        </p>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <a id="proceedAssessmentBtn" href="assessment.html" class="btn btn-primary btn-sm">
+                                🩺 Proceed to Nutrition Assessment
+                            </a>
+                            <a href="children.html" class="btn btn-secondary btn-sm">
+                                👶 View in Children Directory
+                            </a>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="resetChildForm()">
+                                ➕ Register Another Child
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/child.js"></script>
+
+</body>
+</html>

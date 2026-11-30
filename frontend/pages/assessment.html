@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Assessment – ChildNutri AI</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🩺</div>
+            <div class="logo-text">
+                <h2>ChildNutri AI</h2>
+                <p>Malnutrition Screening</p>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-section-label">Main Menu</div>
+            <a href="../index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+            <a href="children.html">
+                <span class="nav-icon">👶</span> Children Directory
+            </a>
+            <a href="add-child.html">
+                <span class="nav-icon">➕</span> Register Child
+            </a>
+            <a href="assessment.html" class="active">
+                <span class="nav-icon">🩺</span> Nutrition Assessment
+            </a>
+
+            <div class="nav-section-label">AI & Decision Support</div>
+            <a href="prediction.html">
+                <span class="nav-icon">🤖</span> AI Screening
+            </a>
+            <a href="vision.html">
+                <span class="nav-icon">📷</span> Computer Vision
+            </a>
+            <a href="reports.html">
+                <span class="nav-icon">📊</span> Reports & History
+            </a>
+            <a href="about.html">
+                <span class="nav-icon">ℹ️</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="badge-prototype">
+                <span>⚡</span> AI Screening Prototype
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1>Nutrition Assessment & Growth Screening</h1>
+                <p>Automated BMI calculation, anthropometric screening, and risk categorization</p>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="reports.html" class="btn btn-secondary btn-sm">
+                    📊 View All History
+                </a>
+            </div>
+        </header>
+
+        <!-- Assessment Form Section -->
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Record Anthropometric Assessment</h2>
+                    <p>Select a child or enter ID. BMI will be calculated automatically upon input.</p>
+                </div>
+            </div>
+
+            <form id="assessmentForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="childSelect">Select Registered Child <span class="required">*</span></label>
+                        <select id="childSelect" onchange="onChildSelectChange()">
+                            <option value="">-- Choose child from database --</option>
+                        </select>
+                        <span class="hint">Or enter Child ID directly below</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="childId">Child ID <span class="required">*</span></label>
+                        <input
+                            type="number"
+                            id="childId"
+                            placeholder="e.g. 1"
+                            required
+                            oninput="onChildIdInput()">
+                        <span class="hint" id="selectedChildHint">Enter registered Child ID</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">Height (cm) <span class="required">*</span></label>
+                        <input
+                            type="number"
+                            step="0.1"
+                            id="height"
+                            min="30"
+                            max="200"
+                            placeholder="e.g. 102.5"
+                            required
+                            oninput="updateBmiPreview()">
+                        <span class="hint">Current measured height in cm</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Weight (kg) <span class="required">*</span></label>
+                        <input
+                            type="number"
+                            step="0.1"
+                            id="weight"
+                            min="1"
+                            max="120"
+                            placeholder="e.g. 15.8"
+                            required
+                            oninput="updateBmiPreview()">
+                        <span class="hint">Current measured weight in kg</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="muac">MUAC (cm) <span class="required">*</span></label>
+                        <input
+                            type="number"
+                            step="0.1"
+                            id="muac"
+                            min="5"
+                            max="35"
+                            placeholder="e.g. 14.2"
+                            required>
+                        <span class="hint">Mid-Upper Arm Circumference tape reading</span>
+                    </div>
+
+                    <!-- Auto-calculated BMI Display -->
+                    <div class="form-group">
+                        <label>Auto-Calculated BMI (kg/m²)</label>
+                        <div id="bmiDisplay" style="padding: 10px 14px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-md); font-size: 16px; font-weight: 700; color: #1e40af;">
+                            -- (Enter height & weight)
+                        </div>
+                        <span class="hint">Calculated automatically as: weight / (height in meters)²</span>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="calculateBtn">
+                        <span>⚡</span> Run Screening & Save Assessment
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="resetAssessmentForm()">
+                        Reset Form
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Dynamic Screening Result Component (Module 4) -->
+            <div id="screeningResultSection" style="display: none;"></div>
+
+        </section>
+
+        <!-- Assessment History Table -->
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Assessment History Log</h2>
+                    <p>Recent nutritional assessments recorded in PostgreSQL</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Assessment ID</th>
+                            <th>Child</th>
+                            <th>Date</th>
+                            <th>Height</th>
+                            <th>Weight</th>
+                            <th>MUAC</th>
+                            <th>BMI</th>
+                            <th>Screening Status</th>
+                            <th>Risk Level</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assessmentHistoryBody">
+                        <tr>
+                            <td colspan="9" style="text-align: center; padding: 25px; color: #64748b;">
+                                Loading assessment history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/assessment.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project – ChildNutri AI</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🩺</div>
+            <div class="logo-text">
+                <h2>ChildNutri AI</h2>
+                <p>Malnutrition Screening</p>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-section-label">Main Menu</div>
+            <a href="../index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+            <a href="children.html">
+                <span class="nav-icon">👶</span> Children Directory
+            </a>
+            <a href="add-child.html">
+                <span class="nav-icon">➕</span> Register Child
+            </a>
+            <a href="assessment.html">
+                <span class="nav-icon">🩺</span> Nutrition Assessment
+            </a>
+
+            <div class="nav-section-label">AI & Decision Support</div>
+            <a href="prediction.html">
+                <span class="nav-icon">🤖</span> AI Screening
+            </a>
+            <a href="vision.html">
+                <span class="nav-icon">📷</span> Computer Vision
+            </a>
+            <a href="reports.html">
+                <span class="nav-icon">📊</span> Reports & History
+            </a>
+            <a href="about.html" class="active">
+                <span class="nav-icon">ℹ️</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="badge-prototype">
+                <span>⚡</span> AI Screening Prototype
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1>About ChildNutri AI</h1>
+                <p>Academic Project Documentation & System Architecture Overview</p>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="../index.html" class="btn btn-secondary btn-sm">
+                    🏠 Return to Dashboard
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Card -->
+        <section class="content-card" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff;">
+            <div style="max-width: 820px;">
+                <span class="badge" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); margin-bottom: 12px;">
+                    FINAL YEAR MAJOR PROJECT – CSE (ARTIFICIAL INTELLIGENCE)
+                </span>
+                <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em;">
+                    ChildNutri AI: Early Detection & Screening of Child Malnutrition Using Artificial Intelligence
+                </h1>
+                <p style="font-size: 15px; color: #cbd5e1; line-height: 1.6;">
+                    An accessible, clinically informed digital screening and pediatric growth monitoring platform engineered to identify nutritional risk categories (Normal, At Risk, Moderate Risk, Severe Risk) through automated BMI computation, multi-parametric anthropometry, explainable AI reasoning, and a Computer Vision-ready pipeline.
+                </p>
+            </div>
+        </section>
+
+        <!-- Project Objectives & Motivation -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px;">
+
+            <div class="content-card">
+                <div class="section-header">
+                    <h2>🎯 Project Objective</h2>
+                </div>
+                <p style="font-size: 14px; color: #334155; line-height: 1.6;">
+                    To provide healthcare workers, Anganwadi staff, and community health officers with a rapid digital platform for early nutritional triage, longitudinal growth monitoring, transparent AI reasoning, and standardized referral workflows.
+                </p>
+                <ul style="margin-top: 14px; padding-left: 20px; font-size: 13.5px; color: #475569; display: flex; flex-direction: column; gap: 8px;">
+                    <li>Automate pediatric BMI calculation without manual mathematical error.</li>
+                    <li>Incorporate age-aware Mid-Upper Arm Circumference (MUAC) benchmarks.</li>
+                    <li>Provide transparent, explainable AI-style decision logic without misleading black-box claims.</li>
+                    <li>Enable longitudinal tracking of growth curves over time.</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <div class="section-header">
+                    <h2>🛠 Technology Stack</h2>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13.5px;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+                        <strong>Backend:</strong>
+                        <span style="color: #2563eb;">Java 21 / 23, Spring Boot 4.x / 3.x, Spring Data JPA</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+                        <strong>Database:</strong>
+                        <span style="color: #0d9488;">PostgreSQL 17 (Relational ORM with Hibernate)</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+                        <strong>Frontend:</strong>
+                        <span style="color: #0284c7;">HTML5, Modern CSS3, JavaScript (ES6+), Chart.js</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px;">
+                        <strong>AI/ML Architecture:</strong>
+                        <span style="color: #7c3aed;">Prototype Screening Engine / Computer Vision Pipeline</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding-bottom: 4px;">
+                        <strong>Deployment:</strong>
+                        <span style="color: #475569;">Apache Tomcat, Maven Build Automation</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Core Features Grid -->
+        <section class="content-card">
+            <div class="section-header">
+                <h2>🌟 System Capabilities & Modules Implemented</h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 10px;">
+
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 16px;">
+                    <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">1. Child Registration</h4>
+                    <p style="font-size: 12.5px; color: #64748b;">Full demographic capture, guardian contacts, validation guards against invalid/negative values.</p>
+                </div>
+
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 16px;">
+                    <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">2. Nutrition Assessment</h4>
+                    <p style="font-size: 12.5px; color: #64748b;">Instant automated BMI = weight / (height/100)², height, weight, and MUAC input with historical logging.</p>
+                </div>
+
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 16px;">
+                    <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">3. Explainable AI Screening</h4>
+                    <p style="font-size: 12.5px; color: #64748b;">Multi-indicator synthesis, contributing indicator bullets, and transparent reasoning aligned with clinical rules.</p>
+                </div>
+
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 16px;">
+                    <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">4. Computer Vision Module</h4>
+                    <p style="font-size: 12.5px; color: #64748b;">Upload pipeline, ROI localized bounding boxes, and tensor extraction layer ready for MobileNetV2 / EfficientNet integration.</p>
+                </div>
+
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 16px;">
+                    <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">5. Dashboard Analytics</h4>
+                    <p style="font-size: 12.5px; color: #64748b;">Real-time live KPI cards, status distribution doughnut chart, pediatric age cohort bar chart, recent assessments.</p>
+                </div>
+
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 16px;">
+                    <h4 style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">6. Printable Clinical Reports</h4>
+                    <p style="font-size: 12.5px; color: #64748b;">Official print-styled summaries with anthropometric breakdown, recommendations, and clinical signature lines.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Ethical AI & Medical Disclaimer -->
+        <div class="disclaimer-box" style="margin-top: 24px; padding: 20px;">
+            <span style="font-size: 28px;">⚖️</span>
+            <div>
+                <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Important Healthcare & Ethical AI Disclaimer</h4>
+                <p style="font-size: 13px; line-height: 1.6;">
+                    "This system is an academic prototype intended for nutritional screening and decision support. It does not replace diagnosis or professional medical evaluation."
+                    ChildNutri AI assists front-line health workers in rapid prioritization and triage. All severe and moderate classifications require confirmatory pediatric diagnosis and laboratory evaluation by certified medical authorities.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

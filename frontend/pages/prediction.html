@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Screening & Explainable AI – ChildNutri AI</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🩺</div>
+            <div class="logo-text">
+                <h2>ChildNutri AI</h2>
+                <p>Malnutrition Screening</p>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-section-label">Main Menu</div>
+            <a href="../index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+            <a href="children.html">
+                <span class="nav-icon">👶</span> Children Directory
+            </a>
+            <a href="add-child.html">
+                <span class="nav-icon">➕</span> Register Child
+            </a>
+            <a href="assessment.html">
+                <span class="nav-icon">🩺</span> Nutrition Assessment
+            </a>
+
+            <div class="nav-section-label">AI & Decision Support</div>
+            <a href="prediction.html" class="active">
+                <span class="nav-icon">🤖</span> AI Screening
+            </a>
+            <a href="vision.html">
+                <span class="nav-icon">📷</span> Computer Vision
+            </a>
+            <a href="reports.html">
+                <span class="nav-icon">📊</span> Reports & History
+            </a>
+            <a href="about.html">
+                <span class="nav-icon">ℹ️</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="badge-prototype">
+                <span>⚡</span> AI Screening Prototype
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1>AI-Assisted Malnutrition Screening & Explanation</h1>
+                <p>Transparent multi-indicator pediatric screening with explainable AI reasoning</p>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="vision.html" class="btn btn-secondary btn-sm">
+                    📷 Computer Vision Module →
+                </a>
+            </div>
+        </header>
+
+        <!-- Input Parameters Section -->
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Screening Parameter Intake</h2>
+                    <p>Load registered child or simulate prospective anthropometric parameters</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="predictionChildSelect">Load from Database</label>
+                    <select id="predictionChildSelect" onchange="onPredictionChildSelect()">
+                        <option value="">-- Or enter custom values below --</option>
+                    </select>
+                    <span class="hint">Auto-populates known baseline indicators</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="predictionAge">Age (in years) <span class="required">*</span></label>
+                    <input
+                        type="number"
+                        id="predictionAge"
+                        min="0"
+                        max="18"
+                        placeholder="Age in years (e.g. 3)"
+                        value="4">
+                    <span class="hint">Age cohort for clinical growth benchmarks</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="predictionGender">Gender <span class="required">*</span></label>
+                    <select id="predictionGender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <span class="hint">Biological gender</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="predictionHeight">Height (cm) <span class="required">*</span></label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        id="predictionHeight"
+                        placeholder="Height in cm"
+                        value="102.0"
+                        oninput="updatePredictionBmiPreview()">
+                    <span class="hint">Length or height measurement</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="predictionWeight">Weight (kg) <span class="required">*</span></label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        id="predictionWeight"
+                        placeholder="Weight in kg"
+                        value="15.5"
+                        oninput="updatePredictionBmiPreview()">
+                    <span class="hint">Total body mass</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="predictionMuac">MUAC (cm) <span class="required">*</span></label>
+                    <input
+                        type="number"
+                        step="0.1"
+                        id="predictionMuac"
+                        placeholder="MUAC in cm"
+                        value="14.5">
+                    <span class="hint">Mid-Upper Arm Circumference</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Computed BMI Preview</label>
+                    <div id="predBmiDisplay" style="padding: 10px 14px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius-md); font-size: 15px; font-weight: 700; color: #1e40af;">
+                        14.90 kg/m²
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="analyzeBtn"
+                    onclick="runPrediction()">
+                    <span>🤖</span> Run AI Screening Engine & Explain
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Prediction & Explainable AI Result (Module 8) -->
+        <section class="content-card" id="predictionResultCard" style="display: none;">
+            <!-- Dynamically populated -->
+        </section>
+
+        <!-- Technical AI Architecture & Disclaimer Box -->
+        <div class="disclaimer-box" style="margin-top: 20px;">
+            <span>ℹ️</span>
+            <div>
+                <strong>Prototype Architecture Disclosure:</strong>
+                This system runs a transparent, clinically inspired <em>rule-based screening engine</em> adhering to WHO pediatric growth standards. It avoids black-box ambiguity and is modularly architected for easy drop-in replacement with supervised machine learning classifiers (e.g. Random Forest, XGBoost, or Neural Networks). No inflated accuracy metrics are claimed.
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/prediction.js"></script>
+
+</body>
+</html>

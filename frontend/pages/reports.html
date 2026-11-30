@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Screening Summaries – ChildNutri AI</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🩺</div>
+            <div class="logo-text">
+                <h2>ChildNutri AI</h2>
+                <p>Malnutrition Screening</p>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-section-label">Main Menu</div>
+            <a href="../index.html">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
+            <a href="children.html">
+                <span class="nav-icon">👶</span> Children Directory
+            </a>
+            <a href="add-child.html">
+                <span class="nav-icon">➕</span> Register Child
+            </a>
+            <a href="assessment.html">
+                <span class="nav-icon">🩺</span> Nutrition Assessment
+            </a>
+
+            <div class="nav-section-label">AI & Decision Support</div>
+            <a href="prediction.html">
+                <span class="nav-icon">🤖</span> AI Screening
+            </a>
+            <a href="vision.html">
+                <span class="nav-icon">📷</span> Computer Vision
+            </a>
+            <a href="reports.html" class="active">
+                <span class="nav-icon">📊</span> Reports & History
+            </a>
+            <a href="about.html">
+                <span class="nav-icon">ℹ️</span> About Project
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="badge-prototype">
+                <span>⚡</span> AI Screening Prototype
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Print-Only Medical Header -->
+        <div class="print-only-header">
+            <h1 style="font-size: 22pt; margin-bottom: 4px;">ChildNutri AI</h1>
+            <p style="font-size: 11pt; color: #475569;">Clinical Screening & Pediatric Malnutrition Decision Support Report</p>
+            <p style="font-size: 9pt; color: #64748b;">Academic Healthcare Prototype | Generated on: <span id="printDate"></span></p>
+        </div>
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h1>Assessment History & Clinical Reports</h1>
+                <p>Comprehensive historical evaluations and printable screening summaries</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="btn btn-primary btn-sm" onclick="window.print()">
+                    🖨 Print Active Report
+                </button>
+            </div>
+        </header>
+
+        <!-- Selected Clinical Report Card (Module 10) -->
+        <section class="content-card" id="clinicalReportCard" style="border: 2px solid #e2e8f0;">
+
+            <div class="section-header">
+                <div>
+                    <h2>Pediatric Clinical Screening Summary Report</h2>
+                    <p>Select any assessment from the log below to inspect and print this official report</p>
+                </div>
+                <div id="reportStatusBadge">
+                    <span class="badge badge-normal">● NORMAL</span>
+                </div>
+            </div>
+
+            <div id="reportContentArea">
+                <!-- Dynamically populated -->
+            </div>
+
+        </section>
+
+        <!-- Assessment History Log Table (Module 6) -->
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Assessment History Log (<span id="assessmentsCount">0</span> records)</h2>
+                    <p>Filter by clinical screening category or search by child name</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="loadAllReports()">
+                    🔄 Refresh Log
+                </button>
+            </div>
+
+            <!-- Filter & Search Bar -->
+            <div class="filter-bar">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="reportSearchInput" placeholder="Search by child name, ID, or assessment ID..." oninput="handleReportSearch()">
+                </div>
+
+                <select id="reportStatusFilter" class="filter-select" onchange="handleReportFilter()">
+                    <option value="">All Statuses</option>
+                    <option value="NORMAL">Normal</option>
+                    <option value="AT_RISK">At Risk</option>
+                    <option value="MODERATE_RISK">Moderate Risk</option>
+                    <option value="SEVERE_RISK">Severe Risk</option>
+                </select>
+
+                <select id="reportSortSelect" class="filter-select" onchange="handleReportSort()">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Assessment ID</th>
+                            <th>Child Details</th>
+                            <th>Date</th>
+                            <th>Height</th>
+                            <th>Weight</th>
+                            <th>MUAC</th>
+                            <th>BMI</th>
+                            <th>Screening Status</th>
+                            <th>Risk Level</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportsTableBody">
+                        <tr>
+                            <td colspan="10" style="text-align: center; padding: 30px; color: #64748b;">
+                                Loading assessment records from PostgreSQL...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/reports.js"></script>
+
+</body>
+</html>
