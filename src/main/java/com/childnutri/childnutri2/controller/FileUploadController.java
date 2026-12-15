@@ -51,7 +51,7 @@ public class FileUploadController {
             Path targetPath = uploadLocation.resolve(newFileName);
             Files.copy(file.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
 
-            String fileUrl = "http://localhost:8080/uploads/" + newFileName;
+            String fileUrl = "/uploads/" + newFileName;
 
             Map<String, String> response = new HashMap<>();
             response.put("filename", newFileName);

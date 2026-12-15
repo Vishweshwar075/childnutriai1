@@ -1,8 +1,5 @@
 // Shared API and Utilities for ChildNutri AI
-
-const API_BASE = (window.location.port === "8080" || window.location.port === "8081")
-    ? ""
-    : "http://localhost:8080";
+const API_BASE = "";
 
 // Toast Notification
 function showToast(message, type = "success") {
